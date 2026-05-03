@@ -1,0 +1,199 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Viewer</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+/* Header */
+.header {
+    background: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+select {
+    padding: 6px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* Cards */
+.card-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    width: 250px;
+    background: white;
+    margin: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card h1 {
+    font-size: 18px;
+    padding: 10px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    text-align: center;
+    position: relative;
+}
+
+#close-btn {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    font-size: 22px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Blog Page</h1>
+    <select id="category-filter">
+        <option value="All">All</option>
+    </select>
+</div>
+
+<div class="card-row"></div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span id="close-btn">&times;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-body"></p>
+    </div>
+</div>
+
+<script>
+const data = {
+    blogs: [
+        {id:"b1",title:"Business",category:"Business",summary:"Strategy, growth, and smart decisions that drive success.",image:"business.png"},
+        {id:"b2",title:"Code",category:"Technology",summary:"Turning logic into reality through programming.",image:"code.png"},
+        {id:"b3",title:"Culture",category:"Culture",summary:"Traditions and lifestyles shaping societies.",image:"culture.jpg"},
+        {id:"b4",title:"Design",category:"Design",summary:"Creative visuals blending beauty and function.",image:"design.jpg"},
+        {id:"b5",title:"Education",category:"Education",summary:"Knowledge that builds the future.",image:"ed.png"},
+        {id:"b6",title:"Environment",category:"Environment",summary:"Protecting nature and sustainability.",image:"envi.png"},
+        {id:"b7",title:"Favicon",category:"Technology",summary:"Small icons with big identity impact.",image:"favicon.png"},
+        {id:"b8",title:"Health",category:"Health",summary:"Well-being and a balanced lifestyle.",image:"health.png"},
+        {id:"b9",title:"Lifestyle",category:"Lifestyle",summary:"Daily habits that define how we live.",image:"lifestyle.png"},
+        {id:"b10",title:"Science",category:"Science",summary:"Exploring and understanding the universe.",image:"science.png"},
+        {id:"b11",title:"Technology",category:"Technology",summary:"Innovations shaping the modern world.",image:"technology.png"},
+        {id:"b12",title:"Travel",category:"Travel",summary:"Discovering new places and cultures.",image:"travel.png"}
+    ],
+
+    meta:{
+        categories:[
+            "All",
+            "Business",
+            "Technology",
+            "Culture",
+            "Design",
+            "Education",
+            "Environment",
+            "Health",
+            "Lifestyle",
+            "Science",
+            "Travel"
+        ]
+    }
+};
+const row = document.querySelector(".card-row");
+const modal = document.getElementById("modal");
+const closeBtn = document.getElementById("close-btn");
+const filter = document.getElementById("category-filter");
+
+/* Populate filter */
+data.meta.categories.forEach(cat=>{
+    const opt=document.createElement("option");
+    opt.value=cat;
+    opt.innerText=cat;
+    filter.appendChild(opt);
+});
+
+/* Display cards */
+function displayBlogs(list){
+    row.innerHTML="";
+    list.forEach(blog=>{
+        const card=document.createElement("div");
+        card.className="card";
+
+        card.innerHTML=`
+            <img src="${blog.image}">
+            <h1>${blog.title}</h1>
+        `;
+
+        card.onclick=()=>{
+            document.getElementById("modal-title").innerText=blog.title;
+            document.getElementById("modal-body").innerText=blog.summary;
+            modal.style.display="flex";
+        };
+
+        row.appendChild(card);
+    });
+}
+
+/* Initial load */
+displayBlogs(data.blogs);
+
+/* Filter */
+filter.onchange=(e)=>{
+    const val=e.target.value;
+    if(val==="All") displayBlogs(data.blogs);
+    else displayBlogs(data.blogs.filter(b=>b.category===val));
+};
+
+/* Close modal */
+closeBtn.onclick=()=>modal.style.display="none";
+window.onclick=(e)=>{
+    if(e.target===modal) modal.style.display="none";
+};
+</script>
+
+</body>
+</html>
+```
